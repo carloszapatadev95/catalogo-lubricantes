@@ -1,35 +1,39 @@
-# Catálogo Express (WhatsApp + Pago Móvil)
+# Catálogo de Lubricantes y Filtros Automotrices
 
-Micro-aplicación web **estática** (un solo archivo `index.html`) para pequeños comercios en Venezuela que venden por WhatsApp y cobran por Pago Móvil.
+Micro-aplicación web **estática** (un solo archivo `index.html`) para catálogos de lubricantes y filtros automotrices en Venezuela.
 
 - ✅ Sin backend ni base de datos
 - ✅ Sin dependencias de build (solo HTML + Tailwind CDN + JS puro)
-- ✅ Mobile-first (pensada para celulares) con diseño responsive: ancho completo en escritorio (`max-w-7xl` en `lg`).
+- ✅ Mobile-first (pensada para celulares) con diseño responsive
 - ✅ Los productos se leen desde una hoja de Google Sheets publicada como CSV
 
 ## Archivos del proyecto
 
 - `index.html` — La aplicación (esto es lo que se despliega).
 - `ejemplo-catalogo.csv` — Catálogo de ejemplo con las columnas soportadas.
-- `config.js` — Archivo de configuración del cliente (se carga antes de `index.html`).
+- `config.js` — Archivo de configuración (nombre, whatsapp, pagoMovil, tasaPorDefecto y SHEET_CSV_URL).
 - `README.md` — Esta guía.
 
 ## 1) Columnas soportadas en el CSV
 
 | Columna | Obligatorio | Uso |
 |---|---|---|
-| `nombre` | Sí | Nombre del producto (máximo ~40 caracteres). Aparece en la tarjeta y en el mensaje de WhatsApp. |
-| `precio` | Sí | Precio en USD (número). Se aceptan `1.20`, `1,20` o `$1.20`. |
-| `categoria` | No (usa "General" si falta) | Filtrado visual. Se muestra como etiqueta en la tarjeta (`Café`, `Alimentos`, `Bebidas`, `Limpieza`). |
-| `imagen` | No | URL de imagen del producto. Si falla o está vacía, se muestra un placeholder SVG. |
-| `activo` | No (por defecto muestra) | Usa `NO` para ocultar un producto. Cualquier otro valor (o vacío) lo muestra. |
-| `tasa` | No (usa fallback) | Tasa BCV (Bs por 1 USD) para este producto. Se muestra en USD y Bs. |
-| `presentacion` | No | Medida/empaque (`500g`, `1kg`, `1L`, `Paquete x6`). Aparece como pill en la tarjeta y en el mensaje de pedido. |
-| `marca` | No | Marca del producto. Se muestra como texto discreto en la tarjeta y en el mensaje de pedido. |
+| `nombre` | Sí | Nombre del producto. Aparece en la tarjeta y en el mensaje de WhatsApp. |
+| `precio` | Sí | Precio en USD (número). |
+| `categoria` | No | Filtrado visual. Se muestra como etiqueta en la tarjeta. |
+| `marca` | No | Marca del producto. Se muestra en la tarjeta y en el mensaje de pedido. |
+| `presentacion` | No | Medida/empaque (`500ml`, `1L`, `4 litros`, `Unidad`). |
+| `imagen` | No | URL de imagen del producto. |
+| `activo` | No | Usa `NO` para ocultar un producto. |
+| `tasa` | No | Tasa BCV (Bs por 1 USD) para este producto. |
 
-> **Ejemplo de fila:** `Café molido,4.75,Café,https://..,SI,940.00,500g`
-
-> **Nota:** `marca` e `presentacion` son soportadas pero opcionales. Si no vienen en el CSV, la app funciona igual.
+> **Ejemplo de filas:**
+> ```
+> Aceite Zenith 5W-40,4.50,Aceites,https://..,ZENITH,1L,SI,940.00
+> Filtro LMV Opal,3.20,Filtros,https://..,LMV OPAL,Unidad,SI,940.00
+> Filtro Adamant 4 litros,2.80,Filtros,https://..,ADAMANT,4 litros,SI,940.00
+> Filtro ACDelco,3.80,Filtros,https://..,ACDELCO,Unidad,SI,940.00
+> ```
 
 ## 2) Publicar el catálogo en Google Sheets
 
@@ -38,20 +42,13 @@ Micro-aplicación web **estática** (un solo archivo `index.html`) para pequeño
 3. Pulsa **Publicar** y copia el enlace.
 4. Pega el enlace en `config.js` > `SHEET_CSV_URL`.
 
-Ejemplo de enlace publicado:
-```
-https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pub?gid=0&single=true&output=csv
-```
-
-> Importante: la hoja debe estar publicada (no basta con "cualquiera con el enlace puede ver"). La app agrega un parámetro `t=...` para evitar caché.
-
 ## 3) Configuración del cliente
 
-### El bloque CONFIG está en `config.js`
+Edita `config.js` con tus datos:
 
 ```js
 window.CONFIG = {
-  nombre: 'Bodega La Esquina',
+  nombre: 'Tu Tienda',
   whatsapp: '584121234567',           // SIN + ni espacios
   tasaPorDefecto: 36.50,              // 0 = usar tasa BCV real; >0 = tasa manual
   pagoMovil: {
@@ -63,22 +60,6 @@ window.CONFIG = {
 };
 ```
 
-### Tasa BCV (prioridad)
-
-1. **Manual** (`tasaPorDefecto > 0`) → se usa directamente.
-2. **Auto** → API pública (`ve.dolarapi.com` o `pydolarve.org`, timeout 3 s).
-3. **Cache local** (`localStorage`) → guardada cuando la tasa proviene de Auto o Sheet.
-4. **Sheet** → columna `tasa` del CSV (toma la primera válida).
-5. **Sin tasa** → indica "Sin tasa BCV".
-
-> En la cabecera se muestra: `BCV: Bs XX,XX (Fuente: Auto/Sheet/Última guardada/Manual)`.
-
-### Para un nuevo cliente
-
-1. Edita `config.js` con sus datos (nombre, WhatsApp, Pago Móvil, enlace CSV).
-2. Sube su propio CSV a Google Sheets y publícalo.
-3. Opcional: cambia el favicon/título.
-
 ## 4) Probar en local
 
 ```bash
@@ -89,36 +70,19 @@ npx serve .                    # Opción B (Node)
 
 Luego abre: `http://localhost:8000`
 
-## 5) Desplegar gratis
+## 5) Desplegar en GitHub Pages
 
-### GitHub Pages
-1. Crea o usa un repo en GitHub.
-2. Sube `index.html`, `config.js` y los archivos necesarios.
-3. En **Settings → Pages → Source**, elige `main` / `/ (root)`.
-4. URL: `https://tu-usuario.github.io/tu-repo/`
+URL: `https://carloszapatadev95.github.io/catalogo-lubricantes/`
 
-### Cloudflare Pages
-1. Sube el proyecto a GitHub.
-2. En Cloudflare Dashboard: **Workers & Pages → Create → Pages**.
-3. Sin build command, directorio de salida `/`.
-4. URL: `https://tu-proyecto.pages.dev`
+1. En GitHub Pages: **Settings → Pages → Source**, elige `main` / `/ (root)`.
 
 ## 6) Características clave
 
-- **Buscador** por nombre, marca o presentación (ej. escribe `1kg`, `500g`, `Café`).
-- **Categorías** filtrables (`Todos`, `Café`, `Alimentos`, `Bebidas`, `Limpieza`).
-- **QR de productos**: tarjetas con imagen, nombre, presentación, precio USD y Bs, y botón `+ Agregar`/`- [cantidad] +`.
+- **Buscador** por nombre, marca o presentación.
+- **Categorías** filtrables.
 - **Carrito** persistente: ítems, subtotales USD/Bs, botón flotante para enviar por WhatsApp.
-- **Copiar Pago Móvil**: muestra Banco, Teléfono y CI/RIF con aviso verde.
-- **Envío por WhatsApp**: mensaje limpio con producto, cantidad, subtotales, tasa usada y aviso de adjuntar capture.
-
-## 7) Footer
-
-El footer ocupa ancho completo y muestra:
-- Nombre de la tienda dinámico.
-- "Pedidos por WhatsApp · Pago Móvil".
-- Precios en USD y Bs.
-- Enlace "Escríbeme" para consultas (`wa.me/584245791021`).
+- **Copiar Pago Móvil**: muestra Banco, Teléfono y CI/RIF.
+- **Envío por WhatsApp**: mensaje limpio con producto, cantidad, subtotales, tasa usada.
 
 ---
 
