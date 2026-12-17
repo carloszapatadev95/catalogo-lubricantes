@@ -34,5 +34,5 @@ window.CONFIG = {
   // 5) Enlace CSV publicado desde Google Sheets.
   //    Si está vacío, con placeholder o falla, la app usa
   //    automáticamente "./ejemplo-catalogo.csv" para la demo.
-  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRsMwmTRRt2fmsiTrHq2ZuNk5LNFIBxw9Lhps9U1Fok15qxeNSenjcPEtsHoXw3wF88w0ExLFb-erxX/pub?gid=73233884&single=true&output=csv'
+  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUooqV449s2mYhjD202wxebDbdocxJLc2YSJiBIwkqdAqUcVyhY3h-YrZk6ZGYwcRRPPT1Ru6zuKlZ/pub?output=csv'
 };
