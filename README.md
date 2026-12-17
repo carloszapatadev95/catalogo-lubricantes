@@ -1,0 +1,125 @@
+# Catálogo Express (WhatsApp + Pago Móvil)
+
+Micro-aplicación web **estática** (un solo archivo `index.html`) para pequeños comercios en Venezuela que venden por WhatsApp y cobran por Pago Móvil.
+
+- ✅ Sin backend ni base de datos
+- ✅ Sin dependencias de build (solo HTML + Tailwind CDN + JS puro)
+- ✅ Mobile-first (pensada para celulares) con diseño responsive: ancho completo en escritorio (`max-w-7xl` en `lg`).
+- ✅ Los productos se leen desde una hoja de Google Sheets publicada como CSV
+
+## Archivos del proyecto
+
+- `index.html` — La aplicación (esto es lo que se despliega).
+- `ejemplo-catalogo.csv` — Catálogo de ejemplo con las columnas soportadas.
+- `config.js` — Archivo de configuración del cliente (se carga antes de `index.html`).
+- `README.md` — Esta guía.
+
+## 1) Columnas soportadas en el CSV
+
+| Columna | Obligatorio | Uso |
+|---|---|---|
+| `nombre` | Sí | Nombre del producto (máximo ~40 caracteres). Aparece en la tarjeta y en el mensaje de WhatsApp. |
+| `precio` | Sí | Precio en USD (número). Se aceptan `1.20`, `1,20` o `$1.20`. |
+| `categoria` | No (usa "General" si falta) | Filtrado visual. Se muestra como etiqueta en la tarjeta (`Café`, `Alimentos`, `Bebidas`, `Limpieza`). |
+| `imagen` | No | URL de imagen del producto. Si falla o está vacía, se muestra un placeholder SVG. |
+| `activo` | No (por defecto muestra) | Usa `NO` para ocultar un producto. Cualquier otro valor (o vacío) lo muestra. |
+| `tasa` | No (usa fallback) | Tasa BCV (Bs por 1 USD) para este producto. Se muestra en USD y Bs. |
+| `presentacion` | No | Medida/empaque (`500g`, `1kg`, `1L`, `Paquete x6`). Aparece como pill en la tarjeta y en el mensaje de pedido. |
+| `marca` | No | Marca del producto. Se muestra como texto discreto en la tarjeta y en el mensaje de pedido. |
+
+> **Ejemplo de fila:** `Café molido,4.75,Café,https://..,SI,940.00,500g`
+
+> **Nota:** `marca` e `presentacion` son soportadas pero opcionales. Si no vienen en el CSV, la app funciona igual.
+
+## 2) Publicar el catálogo en Google Sheets
+
+1. En Google Sheets: **Archivo → Compartir → Publicar en la web**.
+2. En "Enlace", elige la **hoja** correcta y el formato **Valores separados por comas (.csv)**.
+3. Pulsa **Publicar** y copia el enlace.
+4. Pega el enlace en `config.js` > `SHEET_CSV_URL`.
+
+Ejemplo de enlace publicado:
+```
+https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pub?gid=0&single=true&output=csv
+```
+
+> Importante: la hoja debe estar publicada (no basta con "cualquiera con el enlace puede ver"). La app agrega un parámetro `t=...` para evitar caché.
+
+## 3) Configuración del cliente
+
+### El bloque CONFIG está en `config.js`
+
+```js
+window.CONFIG = {
+  nombre: 'Bodega La Esquina',
+  whatsapp: '584121234567',           // SIN + ni espacios
+  tasaPorDefecto: 36.50,              // 0 = usar tasa BCV real; >0 = tasa manual
+  pagoMovil: {
+    banco: 'Banesco (0134)',
+    telefono: '0412-1234567',
+    ci: 'V-12.345.678'
+  },
+  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/.../pub?output=csv'
+};
+```
+
+### Tasa BCV (prioridad)
+
+1. **Manual** (`tasaPorDefecto > 0`) → se usa directamente.
+2. **Auto** → API pública (`ve.dolarapi.com` o `pydolarve.org`, timeout 3 s).
+3. **Cache local** (`localStorage`) → guardada cuando la tasa proviene de Auto o Sheet.
+4. **Sheet** → columna `tasa` del CSV (toma la primera válida).
+5. **Sin tasa** → indica "Sin tasa BCV".
+
+> En la cabecera se muestra: `BCV: Bs XX,XX (Fuente: Auto/Sheet/Última guardada/Manual)`.
+
+### Para un nuevo cliente
+
+1. Edita `config.js` con sus datos (nombre, WhatsApp, Pago Móvil, enlace CSV).
+2. Sube su propio CSV a Google Sheets y publícalo.
+3. Opcional: cambia el favicon/título.
+
+## 4) Probar en local
+
+```bash
+python3 -m http.server 8000  # Opción A (Python)
+# ó
+npx serve .                    # Opción B (Node)
+```
+
+Luego abre: `http://localhost:8000`
+
+## 5) Desplegar gratis
+
+### GitHub Pages
+1. Crea o usa un repo en GitHub.
+2. Sube `index.html`, `config.js` y los archivos necesarios.
+3. En **Settings → Pages → Source**, elige `main` / `/ (root)`.
+4. URL: `https://tu-usuario.github.io/tu-repo/`
+
+### Cloudflare Pages
+1. Sube el proyecto a GitHub.
+2. En Cloudflare Dashboard: **Workers & Pages → Create → Pages**.
+3. Sin build command, directorio de salida `/`.
+4. URL: `https://tu-proyecto.pages.dev`
+
+## 6) Características clave
+
+- **Buscador** por nombre, marca o presentación (ej. escribe `1kg`, `500g`, `Café`).
+- **Categorías** filtrables (`Todos`, `Café`, `Alimentos`, `Bebidas`, `Limpieza`).
+- **QR de productos**: tarjetas con imagen, nombre, presentación, precio USD y Bs, y botón `+ Agregar`/`- [cantidad] +`.
+- **Carrito** persistente: ítems, subtotales USD/Bs, botón flotante para enviar por WhatsApp.
+- **Copiar Pago Móvil**: muestra Banco, Teléfono y CI/RIF con aviso verde.
+- **Envío por WhatsApp**: mensaje limpio con producto, cantidad, subtotales, tasa usada y aviso de adjuntar capture.
+
+## 7) Footer
+
+El footer ocupa ancho completo y muestra:
+- Nombre de la tienda dinámico.
+- "Pedidos por WhatsApp · Pago Móvil".
+- Precios en USD y Bs.
+- Enlace "Escríbeme" para consultas (`wa.me/584245791021`).
+
+---
+
+> Hecho para ser simple, rápido y fácil de mantener.
