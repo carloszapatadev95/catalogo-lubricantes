@@ -34,5 +34,10 @@ window.CONFIG = {
   // 5) Enlace CSV publicado desde Google Sheets.
   //    Si está vacío, con placeholder o falla, la app usa
   //    automáticamente "./ejemplo-catalogo.csv" para la demo.
-  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUooqV449s2mYhjD202wxebDbdocxJLc2YSJiBIwkqdAqUcVyhY3h-YrZk6ZGYwcRRPPT1Ru6zuKlZ/pub?output=csv'
+  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUooqV449s2mYhjD202wxebDbdocxJLc2YSJiBIwkqdAqUcVyhY3h-YrZk6ZGYwcRRPPT1Ru6zuKlZ/pub?output=csv',
+
+  // 6) Límite de productos publicados desde el Google Sheet.
+  //    Pon el número de tu plan (ej. 20). La app cuenta los productos del
+  //    CSV y nunca publica más de este número. Usa 0 para sin límite.
+  limiteProductos: 25
 };
