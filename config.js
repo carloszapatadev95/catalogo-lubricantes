@@ -39,5 +39,5 @@ window.CONFIG = {
   // 6) Límite de productos publicados desde el Google Sheet.
   //    Pon el número de tu plan (ej. 20). La app cuenta los productos del
   //    CSV y nunca publica más de este número. Usa 0 para sin límite.
-  limiteProductos: 25
+  limiteProductos: 50
 };
