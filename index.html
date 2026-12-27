@@ -944,9 +944,6 @@
         const qty = inCart ? inCart.qty : 0;
         const img = p.imagen || fallbackImage(p.nombre);
         const bs = p.precio * state.rate;
-        const sku = p.sku && p.nombre !== p.sku
-          ? '<span class="absolute left-2 top-2 rounded-md bg-white/95 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide text-slate-600 shadow-sm ring-1 ring-slate-200 sm:left-3 sm:top-3 sm:text-[10px]">' + escapeHTML(p.sku) + '</span>'
-          : '';
         const compat = p.compatibilidad
           ? '<p class="line-clamp-2 text-[10.5px] leading-snug text-slate-500 sm:text-[11px]"><span class="font-semibold text-slate-600">Compatible:</span> ' + escapeHTML(p.compatibilidad) + '</p>'
           : '';
@@ -979,7 +976,6 @@
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
           'class="h-full w-full object-contain p-2 sm:p-3" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
-          sku +
           badge +
           '</div>' +
           '<div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-4">' +
