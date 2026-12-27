@@ -653,18 +653,7 @@
         .trim()
         .replace(/\bA[O0][5S](\d{4})\b/gi, 'AOS$1')
         .replace(/\b1001010PAL1\b/gi, '100101OPAL1')
-        .replace(/\b1001012OW50\b/gi, '10010120W50')
-        .replace(/\bCIL\s+FILTER\b/gi, 'Filtro de Aceite')
-        .replace(/\bOIL\s+FILTER\b/gi, 'Filtro de Aceite');
-    }
-
-    function singularCategoryName(categoria) {
-      const c = normalize(categoria);
-      if (/^filtros?\s+(de\s+)?aceite/.test(c)) return 'Filtro de Aceite';
-      if (/^filtros?\s+(de\s+)?aire/.test(c)) return 'Filtro de Aire';
-      if (/^filtros?\s+(de\s+)?gasolina/.test(c)) return 'Filtro de Gasolina';
-      if (/^aceites?\s+moto/.test(c)) return 'Aceite para Moto';
-      return '';
+        .replace(/\b1001012OW50\b/gi, '10010120W50');
     }
 
     // Separa SKU y compatibilidad del nombre recibido en el CSV.
@@ -672,11 +661,12 @@
       const text = cleanCatalogText(rawName);
 
       // Formato filtros: "AOS1040 (Aveo Optra Corsa Meriva)"
+      // Título = SKU original del Sheet; debajo se muestra la compatibilidad.
       let match = text.match(/^([A-Z0-9][A-Z0-9-]{1,})\s*\((.+)\)$/);
       if (match && /\d/.test(match[1])) {
         const sku = normalizeSku(match[1]);
         return {
-          nombre: singularCategoryName(categoria) || sku,
+          nombre: sku,
           sku,
           compatibilidad: match[2].trim()
         };
@@ -944,7 +934,7 @@
         const qty = inCart ? inCart.qty : 0;
         const img = p.imagen || fallbackImage(p.nombre);
         const bs = p.precio * state.rate;
-        const sku = p.sku
+        const sku = p.sku && p.nombre !== p.sku
           ? '<span class="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-slate-600 ring-1 ring-slate-200">' + escapeHTML(p.sku) + '</span>'
           : '';
         const compat = p.compatibilidad
@@ -1007,7 +997,7 @@
         const p = it.product;
         const subUsd = p.precio * it.qty;
         const subBs = subUsd * state.rate;
-        const extra = [p.sku, p.marca, p.presentacion].filter(Boolean).join(' · ');
+        const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, p.presentacion].filter(Boolean).join(' · ');
         return '<div class="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-slate-200">' +
           '<div class="min-w-0 flex-1">' +
             '<p class="truncate text-sm font-bold text-slate-900">' + escapeHTML(p.nombre) + '</p>' +
@@ -1137,7 +1127,7 @@
       items.forEach(it => {
         const sub = it.product.precio * it.qty;
         const p = it.product;
-        const extra = [p.sku, p.marca, p.presentacion].filter(Boolean).join(' ');
+        const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, p.presentacion].filter(Boolean).join(' ');
         const compat = p.compatibilidad ? ' — ' + p.compatibilidad : '';
         const label = (extra ? p.nombre + ' (' + extra + ')' : p.nombre) + compat;
         lines.push('- ' + label + ' x' + it.qty + ': ' + formatUSD(sub) + ' / ' + formatBs(sub * state.rate));
@@ -1325,7 +1315,9 @@
     function printCardHTML(p) {
       const bs = p.precio * state.rate;
       const img = p.imagen || fallbackImage(p.nombre);
-      const sku = p.sku ? '<span class="print-card-sku">' + escapeHTML(p.sku) + '</span>' : '';
+      const sku = p.sku && p.nombre !== p.sku
+        ? '<span class="print-card-sku">' + escapeHTML(p.sku) + '</span>'
+        : '';
       const compat = p.compatibilidad
         ? '<p class="print-card-compat"><strong>Compatible:</strong> ' + escapeHTML(p.compatibilidad) + '</p>'
         : '';
@@ -1335,8 +1327,11 @@
         : '';
       const storeName = CONFIG.nombre || 'CZ LubriTech';
       const waPhone = phoneNumber() || '584245791021';
-      const waText = 'Hola ' + storeName + ', quiero pedir: ' + p.nombre +
-        (p.sku ? ' (' + p.sku + ')' : '') + ' - ' + formatUSD(p.precio) + ' (' + formatBs(bs) + ')';
+      const waProduct = p.nombre === p.sku
+        ? p.nombre + (p.compatibilidad ? ' (' + p.compatibilidad + ')' : '')
+        : p.nombre + (p.sku ? ' (' + p.sku + ')' : '');
+      const waText = 'Hola ' + storeName + ', quiero pedir: ' + waProduct +
+        ' - ' + formatUSD(p.precio) + ' (' + formatBs(bs) + ')';
       const waHref = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waText);
       const addHref = CATALOG_BASE_URL + '?add=' + encodeURIComponent(p.sku || p.id);
       const actions = '<div class="print-card-actions hidden print:flex">' +
