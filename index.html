@@ -53,6 +53,7 @@
 
     /* Documento exclusivo para impresión / exportación a PDF */
     .print-document { display: none; }
+    .print-card-actions { display: none; }
 
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
@@ -142,7 +143,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 80px;
+        height: 72px;
         overflow: hidden;
         border-radius: 4px;
         background: #f8fafc;
@@ -152,7 +153,7 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 76px;
+        max-height: 68px;
         object-fit: contain;
       }
       .print-card-top {
@@ -214,12 +215,63 @@
       .print-price-usd { color: #0f172a; font-size: 11.5px; font-weight: 800; }
       .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; }
 
+      .print-card-actions {
+        display: flex !important;
+        align-items: stretch;
+        gap: 3px;
+        margin-top: 2px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-card-actions a {
+        display: inline-flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        padding: 2px 3px;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        background: #fff;
+        color: #047857;
+        font-size: 6.7px;
+        font-weight: 800;
+        line-height: 1.15;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-card-actions a + a { color: #0f172a; }
+      #printDocument a::after { content: none !important; }
+
+      .print-global-cta {
+        margin-top: 8px;
+        padding: 6px 10px;
+        border: 1px solid #a7f3d0;
+        border-radius: 6px;
+        background: #ecfdf5;
+        text-align: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-global-cta a {
+        display: inline-block;
+        color: #047857;
+        font-size: 8.5px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
       .print-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-top: 8px;
+        margin-top: 6px;
         padding: 7px 9px;
         border: 1px solid #cbd5e1;
         border-radius: 7px;
@@ -440,6 +492,10 @@
 
     <div id="printGrid" class="print-grid"></div>
 
+    <div class="print-global-cta">
+      <a href="https://carloszapatadev95.github.io/catalogo-lubricantes/">¿Vas a pedir varios productos? Ármalo en el carrito aquí →</a>
+    </div>
+
     <footer class="print-footer">
       <div>
         <h2>Pago Móvil</h2>
@@ -467,6 +523,7 @@
     };
     const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.CONFIG || {});
     CONFIG.pagoMovil = Object.assign({}, DEFAULT_CONFIG.pagoMovil, CONFIG.pagoMovil || {});
+    const CATALOG_BASE_URL = 'https://carloszapatadev95.github.io/catalogo-lubricantes/';
 
     // Los productos se cargan SIEMPRE desde un CSV:
     // CONFIG.SHEET_CSV_URL si está configurado, si no ./ejemplo-catalogo.csv.
@@ -1016,6 +1073,48 @@
       renderCartBar();
     }
 
+    // ---------- Entrada directa por URL: ?add=SKU ----------
+    function findProductForAdd(rawValue) {
+      const raw = String(rawValue || '').trim();
+      if (!raw) return null;
+      const targetSku = normalizeSku(raw);
+      const targetId = raw.toLowerCase();
+      const targetName = normalize(cleanCatalogText(raw));
+
+      return state.products.find(p => {
+        if (p.sku && normalizeSku(p.sku) === targetSku) return true;
+        if (String(p.id || '').toLowerCase() === targetId) return true;
+        if (normalize(p.nombreOriginal || p.nombre) === targetName) return true;
+        return false;
+      }) || null;
+    }
+
+    function processAddParamFromUrl() {
+      let addValue = '';
+      try {
+        addValue = (new URLSearchParams(window.location.search).get('add') || '').trim();
+      } catch (_) {
+        return;
+      }
+      if (!addValue) return;
+
+      const product = findProductForAdd(addValue);
+      if (product) {
+        if (!state.cart[product.id]) state.cart[product.id] = { product, qty: 0 };
+        state.cart[product.id].qty += 1;
+        renderProducts();
+        renderCartBar();
+        showToast('Producto ' + (product.sku || product.nombre) + ' agregado al carrito');
+      } else {
+        showToast('No encontramos el producto ' + addValue + ' en el catálogo.', false);
+      }
+
+      // Evita que un refresh vuelva a agregar el mismo producto.
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    }
+
     // ---------- WhatsApp / Pago Móvil ----------
     function phoneNumber() { return String(CONFIG.whatsapp || '').replace(/\D/g, ''); }
 
@@ -1170,6 +1269,7 @@
       renderLimitInfo();
       renderProducts();
       renderPrintCatalog();
+      processAddParamFromUrl();
 
       // Prioridad: Manual > Auto > Última guardada > Sheet > Sin tasa
       await refreshRate();
@@ -1233,6 +1333,16 @@
       const detail = detailParts.length
         ? '<p class="print-card-detail">' + detailParts.map(part => escapeHTML(part)).join(' · ') + '</p>'
         : '';
+      const storeName = CONFIG.nombre || 'CZ LubriTech';
+      const waPhone = phoneNumber() || '584245791021';
+      const waText = 'Hola ' + storeName + ', quiero pedir: ' + p.nombre +
+        (p.sku ? ' (' + p.sku + ')' : '') + ' - ' + formatUSD(p.precio) + ' (' + formatBs(bs) + ')';
+      const waHref = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waText);
+      const addHref = CATALOG_BASE_URL + '?add=' + encodeURIComponent(p.sku || p.id);
+      const actions = '<div class="print-card-actions hidden print:flex">' +
+        '<a href="' + escapeHTML(waHref) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>' +
+        '<a href="' + escapeHTML(addHref) + '" target="_blank" rel="noopener">+ Al carrito</a>' +
+        '</div>';
 
       return '<article class="print-card">' +
         '<div class="print-card-media">' +
@@ -1247,7 +1357,7 @@
         '<div class="print-card-prices">' +
         '<span class="print-price-usd">' + formatUSD(p.precio) + '</span>' +
         '<span class="print-price-bs">' + formatBs(bs) + '</span>' +
-        '</div></article>';
+        '</div>' + actions + '</article>';
     }
 
     function renderPrintCatalog() {
