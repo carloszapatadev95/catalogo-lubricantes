@@ -640,7 +640,7 @@
       let sku = String(value ?? '').replace(/\s+/g, '').toUpperCase();
       if (!sku) return '';
       sku = sku
-        .replace(/^A[O0][5S](\d{4})$/, 'AOS$1')       // A051394 / A0S1394 -> AOS1394
+        .replace(/^A[O0][5S](\d{4})$/, 'A05$1')        // A051394 / A0S1394 / AOS1394 -> A051394
         .replace(/^1001010PAL1$/, '100101OPAL1')       // O vs 0 en LMV Opal
         .replace(/^1001012OW50$/, '10010120W50');      // O vs 0 en 20W-50
       return SKU_CANONICAL[sku] || sku;
@@ -651,16 +651,25 @@
       return String(value ?? '')
         .replace(/\s+/g, ' ')
         .trim()
-        .replace(/\bA[O0][5S](\d{4})\b/gi, 'AOS$1')
+        .replace(/\bA[O0][5S](\d{4})\b/gi, 'A05$1')
         .replace(/\b1001010PAL1\b/gi, '100101OPAL1')
         .replace(/\b1001012OW50\b/gi, '10010120W50');
+    }
+
+    // Presentación corta para tarjetas: "Unidad (1/4 gal / 946ml)" -> "946 ml".
+    function shortPresentation(value) {
+      const raw = cleanCatalogText(value);
+      if (!raw) return '';
+      if (/946\s*ml|1\/4\s*gal/i.test(raw)) return '946 ml';
+      const inner = raw.match(/\(([^)]+)\)/);
+      return (inner ? inner[1] : raw).trim();
     }
 
     // Separa SKU y compatibilidad del nombre recibido en el CSV.
     function parseProductName(rawName, categoria) {
       const text = cleanCatalogText(rawName);
 
-      // Formato filtros: "AOS1040 (Aveo Optra Corsa Meriva)"
+      // Formato filtros: "AOS1040 (Aveo Optra Corsa Meriva)" -> "A051040" + compatibilidad
       // Título = SKU original del Sheet; debajo se muestra la compatibilidad.
       let match = text.match(/^([A-Z0-9][A-Z0-9-]{1,})\s*\((.+)\)$/);
       if (match && /\d/.test(match[1])) {
@@ -895,6 +904,7 @@
         const byCat = state.category === 'Todos' || p.categoria === state.category;
         const text = normalize([
           p.nombre,
+          p.nombreOriginal,
           p.sku,
           p.compatibilidad,
           p.marca,
@@ -935,14 +945,14 @@
         const img = p.imagen || fallbackImage(p.nombre);
         const bs = p.precio * state.rate;
         const sku = p.sku && p.nombre !== p.sku
-          ? '<span class="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-slate-600 ring-1 ring-slate-200">' + escapeHTML(p.sku) + '</span>'
+          ? '<span class="absolute left-2 top-2 rounded-md bg-white/95 px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wide text-slate-600 shadow-sm ring-1 ring-slate-200 sm:left-3 sm:top-3 sm:text-[10px]">' + escapeHTML(p.sku) + '</span>'
           : '';
         const compat = p.compatibilidad
-          ? '<p class="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-500"><span class="font-semibold text-slate-600">Compatible:</span> ' + escapeHTML(p.compatibilidad) + '</p>'
+          ? '<p class="line-clamp-2 text-[10.5px] leading-snug text-slate-500 sm:text-[11px]"><span class="font-semibold text-slate-600">Compatible:</span> ' + escapeHTML(p.compatibilidad) + '</p>'
           : '';
-        const detailParts = [p.marca, p.presentacion].filter(Boolean);
+        const detailParts = [p.marca, shortPresentation(p.presentacion)].filter(Boolean);
         const detail = detailParts.length
-          ? '<p class="mt-1 truncate text-[11px] font-medium text-slate-500">' +
+          ? '<p class="truncate text-[10.5px] font-medium leading-snug text-slate-500 sm:text-[11px]">' +
             detailParts.map(part => escapeHTML(part)).join(' <span class="text-slate-300">·</span> ') + '</p>'
           : '';
         const badge = qty > 0
@@ -950,37 +960,34 @@
           : '';
         const action = qty === 0
           ? '<button type="button" data-action="add" data-id="' + escapeHTML(p.id) + '" ' +
-            'class="mt-2.5 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-extrabold text-white hover:bg-emerald-700 active:scale-95 transition print:hidden">+ Agregar</button>'
-          : '<div class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-emerald-50 p-1 ring-1 ring-emerald-200 print:hidden">' +
+            'class="mt-2 flex h-10 w-full items-center justify-center rounded-xl bg-emerald-600 text-xs font-extrabold text-white transition hover:bg-emerald-700 active:scale-95 sm:text-sm print:hidden">+ Agregar</button>'
+          : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-emerald-50 p-1 ring-1 ring-emerald-200 print:hidden">' +
             '<button type="button" data-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" ' +
             'class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-emerald-700 shadow-sm hover:bg-emerald-100">−</button>' +
-            '<span class="text-sm font-extrabold text-emerald-900">' + qty + ' en carrito</span>' +
+            '<span class="truncate text-xs font-extrabold text-emerald-900 sm:text-sm">' + qty + ' en carrito</span>' +
             '<button type="button" data-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" ' +
             'class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-lg font-extrabold text-white shadow-sm hover:bg-emerald-700">+</button>' +
             '</div>';
-        const priceBlock = '<div class="border-t border-slate-100 pt-2.5">' +
-          '<p class="text-[9px] font-bold uppercase tracking-[0.12em] text-slate-400">Precio</p>' +
-          '<div class="mt-0.5 flex items-baseline justify-between gap-2">' +
-          '<p class="text-lg font-extrabold leading-none text-slate-900">' + formatUSD(p.precio) + '</p>' +
-          '<p class="text-xs font-bold text-emerald-700">' + formatBs(bs) + '</p>' +
+        const priceBlock = '<div class="border-t border-slate-100 pt-2">' +
+          '<div class="flex items-baseline justify-between gap-1.5">' +
+          '<p class="text-base font-extrabold leading-none text-slate-900 sm:text-lg">' + formatUSD(p.precio) + '</p>' +
+          '<p class="whitespace-nowrap text-[11px] font-bold leading-none text-emerald-700 sm:text-xs">' + formatBs(bs) + '</p>' +
           '</div></div>';
 
-        return '<article class="flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">' +
-          '<div class="relative aspect-square overflow-hidden border-b border-slate-100 bg-white">' +
+        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 sm:rounded-3xl">' +
+          '<div class="relative h-28 shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60 sm:h-36">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
-          'class="h-full w-full object-contain p-2" ' +
+          'class="h-full w-full object-contain p-2 sm:p-3" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
+          sku +
           badge +
           '</div>' +
-          '<div class="flex flex-1 flex-col p-3">' +
-          '<div class="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">' +
-          '<span class="text-[10px] font-bold uppercase tracking-wide text-emerald-700">' + escapeHTML(p.categoria) + '</span>' +
-          sku +
-          '</div>' +
-          '<h3 class="mt-1 line-clamp-2 min-h-[2.4rem] text-sm font-bold leading-snug text-slate-900">' + escapeHTML(p.nombre) + '</h3>' +
+          '<div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-4">' +
+          '<span class="block text-[9px] font-bold uppercase leading-none tracking-wide text-emerald-700 sm:text-[10px]">' + escapeHTML(p.categoria) + '</span>' +
+          '<h3 class="line-clamp-2 text-[13px] font-bold leading-snug text-slate-900 sm:text-sm">' + escapeHTML(p.nombre) + '</h3>' +
           compat +
           detail +
-          '<div class="mt-auto pt-3">' + priceBlock + action + '</div>' +
+          '<div class="mt-auto pt-2">' + priceBlock + action + '</div>' +
           '</div></article>';
       }).join('');
     }
@@ -997,7 +1004,7 @@
         const p = it.product;
         const subUsd = p.precio * it.qty;
         const subBs = subUsd * state.rate;
-        const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, p.presentacion].filter(Boolean).join(' · ');
+        const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, shortPresentation(p.presentacion)].filter(Boolean).join(' · ');
         return '<div class="flex items-center gap-2 rounded-2xl bg-slate-50 p-2 ring-1 ring-slate-200">' +
           '<div class="min-w-0 flex-1">' +
             '<p class="truncate text-sm font-bold text-slate-900">' + escapeHTML(p.nombre) + '</p>' +
@@ -1321,7 +1328,7 @@
       const compat = p.compatibilidad
         ? '<p class="print-card-compat"><strong>Compatible:</strong> ' + escapeHTML(p.compatibilidad) + '</p>'
         : '';
-      const detailParts = [p.marca, p.presentacion].filter(Boolean);
+      const detailParts = [p.marca, shortPresentation(p.presentacion)].filter(Boolean);
       const detail = detailParts.length
         ? '<p class="print-card-detail">' + detailParts.map(part => escapeHTML(part)).join(' · ') + '</p>'
         : '';
