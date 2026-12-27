@@ -61,12 +61,13 @@
         color: #0f172a;
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       }
-      body > #appScreen,
+      .screen-only,
+      #appScreen,
       body > footer,
       #cartBar,
       #toast,
       .print\:hidden { display: none !important; }
-      #printDocument { display: block !important; }
+      #printDocument { display: block !important; position: static !important; }
 
       #printDocument,
       #printDocument * { box-sizing: border-box; }
@@ -75,17 +76,17 @@
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 16px;
-        margin: 0 0 12px;
-        padding: 0 0 10px;
+        gap: 12px;
+        margin: 0 0 8px;
+        padding: 0 0 7px;
         border-bottom: 2px solid #0f172a;
         break-inside: avoid;
         page-break-inside: avoid;
       }
       .print-kicker {
-        margin: 0 0 3px;
+        margin: 0 0 2px;
         color: #047857;
-        font-size: 8.5px;
+        font-size: 8px;
         font-weight: 800;
         letter-spacing: .14em;
         text-transform: uppercase;
@@ -93,22 +94,22 @@
       .print-header h1 {
         margin: 0;
         color: #0f172a;
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 800;
         line-height: 1.1;
       }
       .print-subtitle {
-        margin: 4px 0 0;
+        margin: 2px 0 0;
         color: #475569;
-        font-size: 9.5px;
+        font-size: 8.5px;
         line-height: 1.3;
       }
       .print-meta {
         display: grid;
-        gap: 3px;
-        min-width: 178px;
+        gap: 2px;
+        min-width: 170px;
         margin: 0;
-        font-size: 8.5px;
+        font-size: 8px;
       }
       .print-meta div {
         display: flex;
@@ -123,16 +124,16 @@
       .print-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
+        gap: 6px;
       }
       .print-card {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         min-width: 0;
-        padding: 7px;
+        padding: 6px;
         border: 1px solid #cbd5e1;
-        border-radius: 9px;
+        border-radius: 7px;
         background: #fff;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -141,9 +142,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 94px;
+        height: 80px;
         overflow: hidden;
-        border-radius: 6px;
+        border-radius: 4px;
         background: #f8fafc;
       }
       .print-card-media img {
@@ -151,7 +152,7 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 88px;
+        max-height: 76px;
         object-fit: contain;
       }
       .print-card-top {
@@ -164,7 +165,7 @@
       .print-card-cat {
         overflow: hidden;
         color: #047857;
-        font-size: 7.2px;
+        font-size: 7px;
         font-weight: 800;
         letter-spacing: .04em;
         text-overflow: ellipsis;
@@ -173,81 +174,81 @@
       }
       .print-card-sku {
         flex-shrink: 0;
-        padding: 1px 4px;
-        border-radius: 4px;
+        padding: 1px 3px;
+        border-radius: 3px;
         background: #f1f5f9;
         color: #475569;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 7px;
+        font-size: 6.8px;
         font-weight: 700;
       }
       .print-card h2 {
         margin: 0;
         color: #0f172a;
-        font-size: 10.5px;
+        font-size: 9.8px;
         font-weight: 800;
-        line-height: 1.25;
+        line-height: 1.22;
       }
       .print-card-compat {
         margin: 0;
         color: #475569;
-        font-size: 8px;
-        line-height: 1.3;
+        font-size: 7.5px;
+        line-height: 1.24;
       }
       .print-card-compat strong { color: #334155; font-weight: 700; }
       .print-card-detail {
         margin: 0;
         color: #64748b;
-        font-size: 7.5px;
-        line-height: 1.25;
+        font-size: 7px;
+        line-height: 1.2;
       }
       .print-card-prices {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 6px;
+        gap: 4px;
         margin-top: auto;
-        padding-top: 5px;
+        padding-top: 4px;
         border-top: 1px solid #e2e8f0;
       }
-      .print-price-usd { color: #0f172a; font-size: 12.5px; font-weight: 800; }
-      .print-price-bs { color: #047857; font-size: 8.5px; font-weight: 700; }
+      .print-price-usd { color: #0f172a; font-size: 11.5px; font-weight: 800; }
+      .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; }
 
       .print-footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        margin-top: 12px;
-        padding: 9px 11px;
+        gap: 12px;
+        margin-top: 8px;
+        padding: 7px 9px;
         border: 1px solid #cbd5e1;
-        border-radius: 9px;
+        border-radius: 7px;
         background: #f8fafc;
         break-inside: avoid;
         page-break-inside: avoid;
       }
       .print-footer h2 {
-        margin: 0 0 4px;
+        margin: 0 0 3px;
         color: #0f172a;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 800;
       }
       .print-payment-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 3px 14px;
+        gap: 2px 12px;
         margin: 0;
-        font-size: 8.5px;
+        font-size: 7.8px;
       }
       .print-payment-grid div { display: flex; gap: 5px; min-width: 0; }
       .print-payment-grid dt { color: #64748b; font-weight: 600; white-space: nowrap; }
       .print-payment-grid dd { margin: 0; overflow: hidden; color: #0f172a; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
       .print-note {
-        max-width: 215px;
+        max-width: 200px;
         margin: 0;
         color: #64748b;
-        font-size: 7.5px;
-        line-height: 1.35;
+        font-size: 6.8px;
+        line-height: 1.3;
         text-align: right;
       }
 
@@ -264,7 +265,7 @@
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen antialiased flex flex-col">
-  <div id="appScreen" class="mx-auto w-full max-w-md flex-1 bg-slate-50 shadow-xl md:max-w-6xl lg:max-w-7xl">
+  <div id="appScreen" class="screen-only mx-auto w-full max-w-md flex-1 bg-slate-50 shadow-xl md:max-w-6xl lg:max-w-7xl">
 
     <!-- Cabecera limpia y fija -->
     <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
@@ -361,7 +362,7 @@
     </main>
   </div>
 
-  <footer class="w-full border-t border-slate-200 bg-white">
+  <footer class="screen-only w-full border-t border-slate-200 bg-white">
     <div class="mx-auto max-w-md px-4 py-4 text-center md:flex md:max-w-6xl md:items-center md:justify-between md:gap-4 md:px-6 md:text-left lg:max-w-7xl">
       <div>
         <p id="footerStoreName" class="text-sm font-extrabold text-slate-900">Mi Tienda</p>
@@ -428,7 +429,7 @@
       <div>
         <p class="print-kicker">Catálogo Express · Lubricantes y Repuestos</p>
         <h1 id="printStoreName">CZ LubriTech</h1>
-        <p class="print-subtitle">Pedidos por WhatsApp · Pago Móvil · Precios en USD y Bs</p>
+        <p class="print-subtitle">Pedidos por WhatsApp · Precios en USD y Bs</p>
       </div>
       <dl class="print-meta">
         <div><dt>Fecha</dt><dd id="printDate">—</dd></div>
@@ -572,12 +573,30 @@
       return rowsToObjects(parseCSV(await res.text()));
     }
 
+    // Códigos canónicos: unifica confusiones OCR (0/O, 5/S) sin depender del Sheet.
+    const SKU_CANONICAL = {
+      '1001010PAL1': '100101OPAL1',
+      '1001012OW50': '10010120W50'
+    };
+
+    function normalizeSku(value) {
+      let sku = String(value ?? '').replace(/\s+/g, '').toUpperCase();
+      if (!sku) return '';
+      sku = sku
+        .replace(/^A[O0][5S](\d{4})$/, 'AOS$1')       // A051394 / A0S1394 -> AOS1394
+        .replace(/^1001010PAL1$/, '100101OPAL1')       // O vs 0 en LMV Opal
+        .replace(/^1001012OW50$/, '10010120W50');      // O vs 0 en 20W-50
+      return SKU_CANONICAL[sku] || sku;
+    }
+
     // Corrige errores tipográficos/OCR conocidos del dataset sin tocar nombres válidos.
     function cleanCatalogText(value) {
       return String(value ?? '')
         .replace(/\s+/g, ' ')
         .trim()
-        .replace(/\bA0[5S]1040\b/gi, 'AOS1040')
+        .replace(/\bA[O0][5S](\d{4})\b/gi, 'AOS$1')
+        .replace(/\b1001010PAL1\b/gi, '100101OPAL1')
+        .replace(/\b1001012OW50\b/gi, '10010120W50')
         .replace(/\bCIL\s+FILTER\b/gi, 'Filtro de Aceite')
         .replace(/\bOIL\s+FILTER\b/gi, 'Filtro de Aceite');
     }
@@ -598,7 +617,7 @@
       // Formato filtros: "AOS1040 (Aveo Optra Corsa Meriva)"
       let match = text.match(/^([A-Z0-9][A-Z0-9-]{1,})\s*\((.+)\)$/);
       if (match && /\d/.test(match[1])) {
-        const sku = match[1].toUpperCase();
+        const sku = normalizeSku(match[1]);
         return {
           nombre: singularCategoryName(categoria) || sku,
           sku,
@@ -611,7 +630,7 @@
       if (match) {
         return {
           nombre: match[1].trim(),
-          sku: match[2].toUpperCase(),
+          sku: normalizeSku(match[2]),
           compatibilidad: ''
         };
       }
@@ -632,11 +651,12 @@
           const rawName = cleanCatalogText(item.nombre);
           const category = cleanCatalogText(item.categoria) || 'General';
           const parsed = parseProductName(rawName, category);
+          const explicitSku = normalizeSku(item.sku || item.codigo || '');
           return {
             id: 'p' + i + '_' + normalize(rawName).replace(/[^a-z0-9]/g, '').slice(0, 18),
             nombre: parsed.nombre,
             nombreOriginal: rawName,
-            sku: parsed.sku,
+            sku: explicitSku || parsed.sku,
             compatibilidad: parsed.compatibilidad,
             precio: toNumber(item.precio),
             categoria: category,
@@ -1258,13 +1278,34 @@
       }));
 
       const previousAfterPrint = window.onafterprint;
-      document.body.classList.add('is-printing-catalog');
-      window.onafterprint = function () {
-        document.body.classList.remove('is-printing-catalog');
-        if (typeof previousAfterPrint === 'function') previousAfterPrint();
-        window.onafterprint = previousAfterPrint;
+      const snapshot = {
+        search: state.search,
+        category: state.category,
+        searchValue: $('searchInput') ? $('searchInput').value : ''
       };
-      window.print();
+      let restored = false;
+      const restoreAfterPrint = () => {
+        if (restored) return;
+        restored = true;
+        document.body.classList.remove('is-printing-catalog');
+        const searchInput = $('searchInput');
+        if (searchInput && searchInput.value !== snapshot.searchValue) searchInput.value = snapshot.searchValue;
+        if (state.search !== snapshot.search || state.category !== snapshot.category) {
+          state.search = snapshot.search;
+          state.category = snapshot.category;
+          renderCategories();
+          renderProducts();
+        }
+        if (typeof previousAfterPrint === 'function') previousAfterPrint();
+        if (window.onafterprint === restoreAfterPrint) window.onafterprint = previousAfterPrint;
+      };
+      window.onafterprint = restoreAfterPrint;
+      try {
+        document.body.classList.add('is-printing-catalog');
+        window.print();
+      } finally {
+        restoreAfterPrint();
+      }
     }
 
     // Mantiene la fecha/tasa actualizadas si se usa Ctrl+P directamente.
