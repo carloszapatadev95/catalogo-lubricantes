@@ -144,6 +144,7 @@
         page-break-inside: avoid;
       }
       .print-card-media {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -194,27 +195,26 @@
         font-weight: 800;
         line-height: 1.22;
       }
-      .print-card-badges {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        min-width: 0;
-      }
-      .print-badge {
-        flex-shrink: 0;
+      .print-media-badge {
+        position: absolute;
+        top: 3px;
         padding: 1px 3px;
         border-radius: 3px;
         color: #fff;
-        font-size: 6.4px;
+        font-size: 6.2px;
         font-weight: 800;
         letter-spacing: .03em;
+        line-height: 1.2;
         text-transform: uppercase;
+        white-space: nowrap;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .print-badge-envio { background: #1d4ed8; }
-      .print-badge-garantia { background: #f59e0b; }
-      .print-badge-agotado { background: #dc2626; }
+      .print-media-badge-left { left: 3px; }
+      .print-media-badge-right { right: 3px; }
+      .print-media-badge-envio { background: #1d4ed8; }
+      .print-media-badge-garantia { background: #f59e0b; }
+      .print-media-badge-agotado { background: #dc2626; }
       .print-card-specs {
         margin: 0;
         padding: 0;
@@ -367,7 +367,7 @@
       .print-price-bs,
       .print-kicker,
       .print-footer,
-      .print-badge,
+      .print-media-badge,
       .print-price-bcv {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -1471,13 +1471,15 @@
       const sku = p.sku && p.nombre !== p.sku
         ? '<span class="print-card-sku">' + escapeHTML(p.sku) + '</span>'
         : '';
-      // Badges opcionales (columnas envio / garantia / agotado del Sheet).
-      const badges = [];
-      if (p.envioGratuito) badges.push('<span class="print-badge print-badge-envio">Envío gratuito</span>');
-      if (p.garantia) badges.push('<span class="print-badge print-badge-garantia">' + escapeHTML(p.garantia) + '</span>');
-      if (p.agotado) badges.push('<span class="print-badge print-badge-agotado">Agotado</span>');
-      const badgeRow = badges.length
-        ? '<div class="print-card-badges">' + badges.join('') + '</div>'
+      // Overlays opcionales sobre la imagen (columnas envio / garantia / agotado del Sheet).
+      // Esquina superior izquierda: AGOTADO tiene prioridad sobre Envío gratuito.
+      const mediaLeft = p.agotado
+        ? '<span class="print-media-badge print-media-badge-left print-media-badge-agotado">Agotado</span>'
+        : (p.envioGratuito
+          ? '<span class="print-media-badge print-media-badge-left print-media-badge-envio">Envío gratis</span>'
+          : '');
+      const mediaRight = p.garantia
+        ? '<span class="print-media-badge print-media-badge-right print-media-badge-garantia">' + escapeHTML(p.garantia) + '</span>'
         : '';
       // Specs: columna "specs" (separada por |) o fallback con compatibilidad/marca/presentación.
       const specItems = (p.specs.length
@@ -1503,13 +1505,13 @@
 
       return '<article class="print-card">' +
         '<div class="print-card-media">' +
+        mediaLeft + mediaRight +
         '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="eager" ' +
         'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
         '</div>' +
         '<div class="print-card-top">' +
         '<span class="print-card-cat">' + escapeHTML(p.categoria) + '</span>' + sku +
         '</div>' +
-        badgeRow +
         '<h2>' + escapeHTML(p.nombre) + '</h2>' +
         specs +
         '<div class="print-card-prices">' +
