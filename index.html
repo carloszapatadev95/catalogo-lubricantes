@@ -131,10 +131,15 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
       }
+      /* Cierra la página 1 exactamente con 15 tarjetas (5 filas) */
+      .print-grid .print-card:nth-child(15) {
+        break-after: page;
+        page-break-after: always;
+      }
       .print-card {
         display: flex;
-        flex-direction: column;
-        gap: 3px;
+        flex-direction: row;
+        gap: 5px;
         min-width: 0;
         padding: 5px;
         border: 1px solid #cbd5e1;
@@ -148,7 +153,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 74px;
+        flex: 0 0 auto;
+        align-self: stretch;
+        width: 128px;
         overflow: hidden;
         border-radius: 4px;
         background: #f8fafc;
@@ -158,8 +165,15 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 70px;
+        max-height: 100%;
         object-fit: contain;
+      }
+      .print-card-body {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
       }
       .print-card-top {
         display: flex;
@@ -1499,8 +1513,8 @@
       const waHref = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(waText);
       const addHref = CATALOG_BASE_URL + '?add=' + encodeURIComponent(p.sku || p.id);
       const actions = '<div class="print-card-actions hidden print:flex">' +
-        '<a href="' + escapeHTML(waHref) + '" target="_blank" rel="noopener">Pedir por WhatsApp</a>' +
-        '<a href="' + escapeHTML(addHref) + '" target="_blank" rel="noopener">+ Al carrito</a>' +
+        '<a href="' + escapeHTML(waHref) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<a href="' + escapeHTML(addHref) + '" target="_blank" rel="noopener">Al carrito</a>' +
         '</div>';
 
       return '<article class="print-card">' +
@@ -1509,6 +1523,7 @@
         '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="eager" ' +
         'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
         '</div>' +
+        '<div class="print-card-body">' +
         '<div class="print-card-top">' +
         '<span class="print-card-cat">' + escapeHTML(p.categoria) + '</span>' + sku +
         '</div>' +
@@ -1517,7 +1532,9 @@
         '<div class="print-card-prices">' +
         '<span class="print-price-usd">' + formatUSD(p.precio) + '<span class="print-price-bcv">BCV</span></span>' +
         '<span class="print-price-bs">' + formatBs(bs) + '</span>' +
-        '</div>' + actions + '</article>';
+        '</div>' + actions +
+        '</div>' +
+        '</article>';
     }
 
     function renderPrintCatalog() {
