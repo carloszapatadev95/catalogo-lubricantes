@@ -24,7 +24,12 @@ window.CONFIG = {
   //    Solo pon un número si quieres fijar una tasa manualmente.
   tasaPorDefecto: 0,
 
-  // 4) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
+  // 4) Color principal del catálogo (header, botones, chips y precios).
+  //    Usa 'azul', 'verde' o un hex como '#7c3aed'. Si el cliente no pide
+  //    nada, déjalo en 'azul' para no mezclar colores en la interfaz.
+  tema: 'azul',
+
+  // 5) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {
     banco: 'BNC (0191)',   // Ej.: Banesco (0134), Mercantil (0105)
     telefono: '0424-5791021',  // Teléfono asociado a la cuenta
