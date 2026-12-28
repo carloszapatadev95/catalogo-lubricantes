@@ -75,18 +75,22 @@
 
       .print-header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin: 0 0 8px;
-        padding: 0 0 7px;
-        border-bottom: 2px solid #0f172a;
+        margin: 0 0 7px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 55%, #0891b2 100%);
+        color: #fff;
         break-inside: avoid;
         page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .print-kicker {
         margin: 0 0 2px;
-        color: #047857;
+        color: #bfdbfe;
         font-size: 8px;
         font-weight: 800;
         letter-spacing: .14em;
@@ -94,14 +98,14 @@
       }
       .print-header h1 {
         margin: 0;
-        color: #0f172a;
-        font-size: 20px;
+        color: #fff;
+        font-size: 15px;
         font-weight: 800;
         line-height: 1.1;
       }
       .print-subtitle {
         margin: 2px 0 0;
-        color: #475569;
+        color: #dbeafe;
         font-size: 8.5px;
         line-height: 1.3;
       }
@@ -117,10 +121,10 @@
         justify-content: space-between;
         gap: 10px;
         padding-bottom: 2px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid rgba(255, 255, 255, .25);
       }
-      .print-meta dt { color: #64748b; font-weight: 600; }
-      .print-meta dd { margin: 0; color: #0f172a; font-weight: 800; text-align: right; }
+      .print-meta dt { color: #bfdbfe; font-weight: 600; }
+      .print-meta dd { margin: 0; color: #fff; font-weight: 800; text-align: right; }
 
       .print-grid {
         display: grid;
@@ -130,9 +134,9 @@
       .print-card {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 3px;
         min-width: 0;
-        padding: 6px;
+        padding: 5px;
         border: 1px solid #cbd5e1;
         border-radius: 7px;
         background: #fff;
@@ -143,7 +147,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 72px;
+        height: 62px;
         overflow: hidden;
         border-radius: 4px;
         background: #f8fafc;
@@ -153,7 +157,7 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 68px;
+        max-height: 58px;
         object-fit: contain;
       }
       .print-card-top {
@@ -186,23 +190,47 @@
       .print-card h2 {
         margin: 0;
         color: #0f172a;
-        font-size: 9.8px;
+        font-size: 9.5px;
         font-weight: 800;
         line-height: 1.22;
       }
-      .print-card-compat {
+      .print-card-badges {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+      }
+      .print-badge {
+        flex-shrink: 0;
+        padding: 1px 3px;
+        border-radius: 3px;
+        color: #fff;
+        font-size: 6.4px;
+        font-weight: 800;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-badge-envio { background: #1d4ed8; }
+      .print-badge-garantia { background: #f59e0b; }
+      .print-badge-agotado { background: #dc2626; }
+      .print-card-specs {
         margin: 0;
+        padding: 0;
+        list-style: none;
         color: #475569;
-        font-size: 7.5px;
-        line-height: 1.24;
-      }
-      .print-card-compat strong { color: #334155; font-weight: 700; }
-      .print-card-detail {
-        margin: 0;
-        color: #64748b;
         font-size: 7px;
-        line-height: 1.2;
+        line-height: 1.25;
       }
+      .print-card-specs li {
+        display: flex;
+        gap: 3px;
+        min-width: 0;
+        white-space: nowrap;
+      }
+      .print-card-specs li::before { content: "•"; color: #1d4ed8; flex-shrink: 0; }
+      .print-card-specs li span { overflow: hidden; text-overflow: ellipsis; }
       .print-card-prices {
         display: flex;
         align-items: baseline;
@@ -212,7 +240,21 @@
         padding-top: 4px;
         border-top: 1px solid #e2e8f0;
       }
-      .print-price-usd { color: #0f172a; font-size: 11.5px; font-weight: 800; }
+      .print-price-usd { color: #1d4ed8; font-size: 11.5px; font-weight: 800; }
+      .print-price-bcv {
+        margin-left: 2px;
+        padding: 0 2px;
+        border-radius: 2px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 6px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        vertical-align: 2px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
       .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; }
 
       .print-card-actions {
@@ -295,6 +337,21 @@
       .print-payment-grid div { display: flex; gap: 5px; min-width: 0; }
       .print-payment-grid dt { color: #64748b; font-weight: 600; white-space: nowrap; }
       .print-payment-grid dd { margin: 0; overflow: hidden; color: #0f172a; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+      .print-extra-payments {
+        margin: 3px 0 0;
+        color: #047857;
+        font-size: 7px;
+        font-weight: 800;
+      }
+      .print-contact {
+        display: grid;
+        gap: 2px;
+        margin: 0;
+        font-size: 7.8px;
+        color: #0f172a;
+      }
+      .print-contact strong { color: #64748b; font-weight: 600; }
+      .print-contact p { margin: 0; white-space: nowrap; }
       .print-note {
         max-width: 200px;
         margin: 0;
@@ -309,7 +366,9 @@
       .print-card-sku,
       .print-price-bs,
       .print-kicker,
-      .print-footer {
+      .print-footer,
+      .print-badge,
+      .print-price-bcv {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -321,10 +380,11 @@
 
     <!-- Cabecera limpia y fija -->
     <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
+      <div class="h-1 w-full bg-gradient-to-r from-blue-800 via-blue-600 to-cyan-400" aria-hidden="true"></div>
       <div class="px-3 pt-2 pb-2 sm:px-4 sm:pt-2.5 sm:pb-2 md:px-6">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-700">Catálogo Express</p>
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-blue-700">Catálogo de Productos</p>
             <h1 id="storeName" class="truncate text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">Mi Tienda</h1>
           </div>
           <div class="flex shrink-0 items-center gap-1.5">
@@ -372,7 +432,7 @@
           </span>
           <input id="searchInput" type="search" inputmode="search" autocomplete="off"
             placeholder="Buscar por SKU, marca o vehículo..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100">
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100">
         </div>
 
         <!-- Categorías -->
@@ -390,7 +450,7 @@
       </div>
 
       <div class="mb-4">
-        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">Catálogo curado</p>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-700">Catálogo curado</p>
         <div class="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 class="text-lg font-extrabold text-slate-900">Nuestros productos</h2>
           <p id="resultsLabel" class="text-xs font-medium text-slate-500">Cargando catálogo...</p>
@@ -406,7 +466,7 @@
         <div class="text-4xl" aria-hidden="true">🔎</div>
         <p class="mt-2 font-bold text-slate-800">No encontramos ese producto</p>
         <p class="mt-1 text-sm text-slate-500">Prueba con otra palabra o elige "Todos".</p>
-        <button id="btnResetFilters" type="button" class="mt-4 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-700">
+        <button id="btnResetFilters" type="button" class="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">
           Ver todos los productos
         </button>
       </div>
@@ -420,6 +480,7 @@
         <p id="footerStoreName" class="text-sm font-extrabold text-slate-900">Mi Tienda</p>
         <p class="mt-0.5 text-xs font-medium text-slate-500">Pedidos por WhatsApp · Pago Móvil</p>
         <p class="mt-1 text-[11px] text-slate-400">Precios en USD y Bs según tasa BCV.</p>
+        <p id="footerExtra" class="mt-1 hidden text-[11px] text-slate-400"></p>
       </div>
       <div class="mt-3 border-t border-slate-100 pt-3 md:mt-0 md:border-t-0 md:pt-0 md:text-right print:hidden">
         <p class="text-[11px] text-slate-400">¿Quieres un catálogo así para tu negocio? <a href="https://wa.me/584245791021" target="_blank" rel="noopener" class="font-semibold text-emerald-700 underline decoration-emerald-200 underline-offset-2 hover:text-emerald-800">Escríbeme</a></p>
@@ -479,14 +540,14 @@
   <section id="printDocument" class="print-document" aria-hidden="true">
     <header class="print-header">
       <div>
-        <p class="print-kicker">Catálogo Express · Lubricantes y Repuestos</p>
-        <h1 id="printStoreName">CZ LubriTech</h1>
-        <p class="print-subtitle">Pedidos por WhatsApp · Precios en USD y Bs</p>
+        <p class="print-kicker" id="printStoreName">CZ LubriTech</p>
+        <h1>Catálogo de Productos</h1>
+        <p class="print-subtitle">Pedidos por WhatsApp · Precios en USD y Bs según tasa BCV</p>
       </div>
       <dl class="print-meta">
         <div><dt>Fecha</dt><dd id="printDate">—</dd></div>
         <div><dt>Tasa BCV</dt><dd id="printRate">—</dd></div>
-        <div><dt>Referencias en stock</dt><dd id="printCount">0</dd></div>
+        <div><dt>Referencias</dt><dd id="printCount">0</dd></div>
       </dl>
     </header>
 
@@ -505,6 +566,12 @@
           <div><dt>CI/RIF</dt><dd id="printCi">—</dd></div>
           <div><dt>Titular</dt><dd id="printHolder">—</dd></div>
         </dl>
+        <p id="printExtraPayments" class="print-extra-payments hidden"></p>
+      </div>
+      <div class="print-contact">
+        <p><strong>WhatsApp:</strong> <span id="printWhatsapp">—</span></p>
+        <p id="printInstagramLine" class="hidden"><strong>Instagram:</strong> <span id="printInstagram"></span></p>
+        <p id="printAddressLine" class="hidden"><strong>Dirección:</strong> <span id="printAddress"></span></p>
       </div>
       <p class="print-note">Precios en Bs calculados según la tasa BCV vigente al momento de la impresión. Pedidos y capturas de pago por WhatsApp.</p>
     </footer>
@@ -519,7 +586,11 @@
       tasaPorDefecto: 0,   // 0 = usar solo la tasa BCV automática / del CSV
       pagoMovil: { banco: '-', telefono: '-', ci: '-' },
       SHEET_CSV_URL: '',
-      limiteProductos: 0   // 0 = sin límite; >0 = tope de productos publicados
+      limiteProductos: 0,  // 0 = sin límite; >0 = tope de productos publicados
+      // Campos opcionales (si no existen en config.js, el catálogo funciona igual):
+      instagram: '',       // ej. '@czlubritech'
+      direccion: '',       // ej. 'Av. Venezuela, Barquisimeto'
+      metodosPago: ''      // ej. 'Efectivo · Zelle · Binance' (string o array)
     };
     const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.CONFIG || {});
     CONFIG.pagoMovil = Object.assign({}, DEFAULT_CONFIG.pagoMovil, CONFIG.pagoMovil || {});
@@ -708,6 +779,11 @@
           const category = cleanCatalogText(item.categoria) || 'General';
           const parsed = parseProductName(rawName, category);
           const explicitSku = normalizeSku(item.sku || item.codigo || '');
+          // Columnas opcionales del Sheet: envio, garantia, specs, agotado.
+          const envioRaw = String(item.envio ?? '').trim().toUpperCase();
+          const agotadoRaw = String(item.agotado ?? item.sinstock ?? '').trim().toUpperCase();
+          const garantiaRaw = cleanCatalogText(item.garantia);
+          const garantia = /^\d+$/.test(garantiaRaw) ? 'Garantía ' + garantiaRaw + ' días' : garantiaRaw;
           return {
             id: 'p' + i + '_' + normalize(rawName).replace(/[^a-z0-9]/g, '').slice(0, 18),
             nombre: parsed.nombre,
@@ -719,7 +795,12 @@
             marca: cleanCatalogText(item.marca),
             presentacion: cleanCatalogText(item.presentacion),
             imagen: String(item.imagen || '').trim(),
-            tasa: toNumber(item.tasa)
+            tasa: toNumber(item.tasa),
+            envioGratuito: ['SI', 'SÍ', 'GRATIS', 'GRATUITO', 'FREE', 'TRUE', 'X', '1'].includes(envioRaw),
+            garantia: garantia,
+            specs: String(item.specs ?? item.especificaciones ?? '')
+              .split('|').map(s => cleanCatalogText(s)).filter(Boolean).slice(0, 4),
+            agotado: ['SI', 'SÍ', 'AGOTADO', 'TRUE', 'X', '1'].includes(agotadoRaw)
           };
         });
       return active;
@@ -892,8 +973,8 @@
         return '<button type="button" data-cat="' + escapeHTML(cat) + '" ' +
           'class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' +
           (active
-            ? 'bg-emerald-600 text-white shadow-sm'
-            : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-emerald-50 hover:text-emerald-700') + '">' +
+            ? 'bg-blue-600 text-white shadow-sm'
+            : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-blue-50 hover:text-blue-700') + '">' +
           escapeHTML(cat) + '</button>';
       }).join('');
     }
@@ -908,7 +989,8 @@
           p.sku,
           p.compatibilidad,
           p.marca,
-          p.presentacion
+          p.presentacion,
+          p.specs.join(' ')
         ].filter(Boolean).join(' '));
         return byCat && (!q || text.includes(q));
       });
@@ -944,46 +1026,64 @@
         const qty = inCart ? inCart.qty : 0;
         const img = p.imagen || fallbackImage(p.nombre);
         const bs = p.precio * state.rate;
-        const compat = p.compatibilidad
-          ? '<p class="line-clamp-2 text-[10.5px] leading-snug text-slate-500 sm:text-[11px]"><span class="font-semibold text-slate-600">Compatible:</span> ' + escapeHTML(p.compatibilidad) + '</p>'
+        // Badges opcionales de la tarjeta (columnas envio / garantia / agotado).
+        const envioBadge = p.envioGratuito
+          ? '<span class="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded-md bg-blue-600 px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-white shadow-sm sm:text-[9px] print:hidden">🚚 Envío gratuito</span>'
           : '';
-        const detailParts = [p.marca, shortPresentation(p.presentacion)].filter(Boolean);
-        const detail = detailParts.length
-          ? '<p class="truncate text-[10.5px] font-medium leading-snug text-slate-500 sm:text-[11px]">' +
-            detailParts.map(part => escapeHTML(part)).join(' <span class="text-slate-300">·</span> ') + '</p>'
+        const garantiaBadge = p.garantia
+          ? '<span class="absolute right-2 top-2 rounded-md bg-amber-500 px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-white shadow-sm sm:text-[9px] print:hidden">' + escapeHTML(p.garantia) + '</span>'
           : '';
-        const badge = qty > 0
-          ? '<span class="absolute right-2 top-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-emerald-600 px-1.5 text-[11px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
+        const agotadoBadge = p.agotado
+          ? '<span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md bg-red-600/95 px-2 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-md print:hidden">Agotado</span>'
           : '';
-        const action = qty === 0
+        const qtyBadge = qty > 0
+          ? '<span class="absolute bottom-2 right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
+          : '';
+        // Specs: columna "specs" (separada por |) o fallback con compatibilidad/marca/presentación.
+        const specItems = (p.specs.length
+          ? p.specs
+          : [p.compatibilidad, p.marca, shortPresentation(p.presentacion)].filter(Boolean)
+        ).slice(0, 3);
+        const specsList = specItems.length
+          ? '<ul class="space-y-0.5">' + specItems.map(s =>
+              '<li class="flex items-start gap-1 text-[10px] leading-snug text-slate-500 sm:text-[10.5px]">' +
+              '<span class="text-blue-500" aria-hidden="true">•</span>' +
+              '<span class="min-w-0 truncate">' + escapeHTML(s) + '</span></li>'
+            ).join('') + '</ul>'
+          : '';
+        const action = p.agotado
+          ? '<button type="button" disabled ' +
+            'class="mt-2 flex h-10 w-full cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 text-xs font-extrabold uppercase tracking-wide text-slate-400 sm:text-sm print:hidden">Agotado</button>'
+          : qty === 0
           ? '<button type="button" data-action="add" data-id="' + escapeHTML(p.id) + '" ' +
-            'class="mt-2 flex h-10 w-full items-center justify-center rounded-xl bg-emerald-600 text-xs font-extrabold text-white transition hover:bg-emerald-700 active:scale-95 sm:text-sm print:hidden">+ Agregar</button>'
-          : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-emerald-50 p-1 ring-1 ring-emerald-200 print:hidden">' +
+            'class="mt-2 flex h-10 w-full items-center justify-center rounded-xl bg-blue-600 text-xs font-extrabold text-white shadow-sm transition hover:bg-blue-700 active:scale-95 sm:text-sm print:hidden">+ Agregar</button>'
+          : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-blue-50 p-1 ring-1 ring-blue-200 print:hidden">' +
             '<button type="button" data-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" ' +
-            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-emerald-700 shadow-sm hover:bg-emerald-100">−</button>' +
-            '<span class="truncate text-xs font-extrabold text-emerald-900 sm:text-sm">' + qty + ' en carrito</span>' +
+            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-blue-700 shadow-sm hover:bg-blue-100">−</button>' +
+            '<span class="truncate text-xs font-extrabold text-blue-900 sm:text-sm">' + qty + ' en carrito</span>' +
             '<button type="button" data-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" ' +
-            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-lg font-extrabold text-white shadow-sm hover:bg-emerald-700">+</button>' +
+            'class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-lg font-extrabold text-white shadow-sm hover:bg-blue-700">+</button>' +
             '</div>';
-        const priceBlock = '<div class="border-t border-slate-100 pt-2">' +
-          '<div class="flex items-baseline justify-between gap-1.5">' +
-          '<p class="text-base font-extrabold leading-none text-slate-900 sm:text-lg">' + formatUSD(p.precio) + '</p>' +
-          '<p class="whitespace-nowrap text-[11px] font-bold leading-none text-emerald-700 sm:text-xs">' + formatBs(bs) + '</p>' +
-          '</div></div>';
+        // Precio protagonista en USD BCV + equivalente en Bs (tasa BCV en vivo).
+        const priceBlock = '<div class="flex items-baseline gap-1">' +
+          '<p class="text-lg font-extrabold leading-none text-blue-700 sm:text-xl">' + formatUSD(p.precio) + '</p>' +
+          '<span class="rounded bg-blue-50 px-1 py-0.5 text-[8px] font-extrabold uppercase tracking-wider text-blue-700 ring-1 ring-blue-100">BCV</span>' +
+          '</div>' +
+          '<p class="mt-1 text-[11px] font-semibold leading-none text-slate-500">' + formatBs(bs) + '</p>';
 
-        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 sm:rounded-3xl">' +
+        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition-shadow hover:shadow-md sm:rounded-3xl">' +
           '<div class="relative h-28 shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60 sm:h-36">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
           'class="h-full w-full object-contain p-2 sm:p-3" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
-          badge +
+          envioBadge + garantiaBadge + agotadoBadge + qtyBadge +
           '</div>' +
           '<div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-4">' +
-          '<span class="block text-[9px] font-bold uppercase leading-none tracking-wide text-emerald-700 sm:text-[10px]">' + escapeHTML(p.categoria) + '</span>' +
-          '<h3 class="line-clamp-2 text-[13px] font-bold leading-snug text-slate-900 sm:text-sm">' + escapeHTML(p.nombre) + '</h3>' +
-          compat +
-          detail +
-          '<div class="mt-auto pt-2">' + priceBlock + action + '</div>' +
+          '<span class="block text-[9px] font-bold uppercase leading-none tracking-wide text-blue-700 sm:text-[10px]">' + escapeHTML(p.categoria) + '</span>' +
+          priceBlock +
+          '<h3 class="line-clamp-2 text-[13px] font-extrabold leading-snug text-slate-900 sm:text-sm">' + escapeHTML(p.nombre) + '</h3>' +
+          specsList +
+          '<div class="mt-auto">' + action + '</div>' +
           '</div></article>';
       }).join('');
     }
@@ -1059,6 +1159,10 @@
     function changeQty(id, delta) {
       const product = state.products.find(p => p.id === id);
       if (!product) return;
+      if (delta > 0 && product.agotado) {
+        showToast('Producto ' + (product.sku || product.nombre) + ' está agotado.', false);
+        return;
+      }
       if (!state.cart[id]) state.cart[id] = { product, qty: 0 };
       state.cart[id].qty += delta;
       if (state.cart[id].qty <= 0) delete state.cart[id];
@@ -1092,7 +1196,9 @@
       if (!addValue) return;
 
       const product = findProductForAdd(addValue);
-      if (product) {
+      if (product && product.agotado) {
+        showToast('Producto ' + (product.sku || product.nombre) + ' está agotado.', false);
+      } else if (product) {
         if (!state.cart[product.id]) state.cart[product.id] = { product, qty: 0 };
         state.cart[product.id].qty += 1;
         renderProducts();
@@ -1284,6 +1390,16 @@
       }
     }
 
+    // Formatea el WhatsApp de config.js para mostrarlo legible (584245791021 -> 0424-5791021).
+    function prettyWhatsApp() {
+      const digits = phoneNumber();
+      if (/^58\d{10}$/.test(digits)) {
+        const local = '0' + digits.slice(2);
+        return local.slice(0, 4) + '-' + local.slice(4);
+      }
+      return digits || (CONFIG.pagoMovil && CONFIG.pagoMovil.telefono) || '—';
+    }
+
     function renderPrintMeta() {
       const storeName = CONFIG.nombre || 'Mi Tienda';
       const nameEl = $('printStoreName');
@@ -1313,6 +1429,40 @@
       const phone = $('printPhone'); if (phone) phone.textContent = pm.telefono || '—';
       const ci = $('printCi'); if (ci) ci.textContent = pm.ci || '—';
       const holder = $('printHolder'); if (holder) holder.textContent = pm.titular || storeName;
+
+      // Datos de contacto opcionales (definidos en config.js si el cliente los tiene).
+      const waEl = $('printWhatsapp'); if (waEl) waEl.textContent = prettyWhatsApp();
+      const ig = String(CONFIG.instagram || '').trim();
+      const igLine = $('printInstagramLine');
+      if (igLine) {
+        igLine.classList.toggle('hidden', !ig);
+        const igEl = $('printInstagram'); if (igEl && ig) igEl.textContent = ig.startsWith('@') ? ig : '@' + ig;
+      }
+      const dir = String(CONFIG.direccion || '').trim();
+      const dirLine = $('printAddressLine');
+      if (dirLine) {
+        dirLine.classList.toggle('hidden', !dir);
+        const dirEl = $('printAddress'); if (dirEl && dir) dirEl.textContent = dir;
+      }
+      const mpRaw = CONFIG.metodosPago;
+      const mpText = (Array.isArray(mpRaw) ? mpRaw.filter(Boolean).join(' · ') : String(mpRaw || '').trim());
+      const mpEl = $('printExtraPayments');
+      if (mpEl) {
+        mpEl.textContent = mpText ? 'También aceptamos: ' + mpText : '';
+        mpEl.classList.toggle('hidden', !mpText);
+      }
+
+      // Línea resumen de contacto en el footer de pantalla (solo si hay datos).
+      const extras = [
+        dir,
+        ig ? (ig.startsWith('@') ? ig : '@' + ig) : '',
+        mpText
+      ].filter(Boolean).join(' · ');
+      const footerExtra = $('footerExtra');
+      if (footerExtra) {
+        footerExtra.textContent = extras;
+        footerExtra.classList.toggle('hidden', !extras);
+      }
     }
 
     function printCardHTML(p) {
@@ -1321,12 +1471,21 @@
       const sku = p.sku && p.nombre !== p.sku
         ? '<span class="print-card-sku">' + escapeHTML(p.sku) + '</span>'
         : '';
-      const compat = p.compatibilidad
-        ? '<p class="print-card-compat"><strong>Compatible:</strong> ' + escapeHTML(p.compatibilidad) + '</p>'
+      // Badges opcionales (columnas envio / garantia / agotado del Sheet).
+      const badges = [];
+      if (p.envioGratuito) badges.push('<span class="print-badge print-badge-envio">Envío gratuito</span>');
+      if (p.garantia) badges.push('<span class="print-badge print-badge-garantia">' + escapeHTML(p.garantia) + '</span>');
+      if (p.agotado) badges.push('<span class="print-badge print-badge-agotado">Agotado</span>');
+      const badgeRow = badges.length
+        ? '<div class="print-card-badges">' + badges.join('') + '</div>'
         : '';
-      const detailParts = [p.marca, shortPresentation(p.presentacion)].filter(Boolean);
-      const detail = detailParts.length
-        ? '<p class="print-card-detail">' + detailParts.map(part => escapeHTML(part)).join(' · ') + '</p>'
+      // Specs: columna "specs" (separada por |) o fallback con compatibilidad/marca/presentación.
+      const specItems = (p.specs.length
+        ? p.specs
+        : [p.compatibilidad, p.marca, shortPresentation(p.presentacion)].filter(Boolean)
+      ).slice(0, 3);
+      const specs = specItems.length
+        ? '<ul class="print-card-specs">' + specItems.map(s => '<li><span>' + escapeHTML(s) + '</span></li>').join('') + '</ul>'
         : '';
       const storeName = CONFIG.nombre || 'CZ LubriTech';
       const waPhone = phoneNumber() || '584245791021';
@@ -1350,10 +1509,11 @@
         '<div class="print-card-top">' +
         '<span class="print-card-cat">' + escapeHTML(p.categoria) + '</span>' + sku +
         '</div>' +
+        badgeRow +
         '<h2>' + escapeHTML(p.nombre) + '</h2>' +
-        compat + detail +
+        specs +
         '<div class="print-card-prices">' +
-        '<span class="print-price-usd">' + formatUSD(p.precio) + '</span>' +
+        '<span class="print-price-usd">' + formatUSD(p.precio) + '<span class="print-price-bcv">BCV</span></span>' +
         '<span class="print-price-bs">' + formatBs(bs) + '</span>' +
         '</div>' + actions + '</article>';
     }
