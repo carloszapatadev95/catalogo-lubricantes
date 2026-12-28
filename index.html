@@ -280,7 +280,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; }
+      .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; white-space: nowrap; }
 
       .print-card-actions {
         display: flex !important;
@@ -1106,7 +1106,7 @@
           '<p class="mt-1 text-[11px] font-semibold leading-none text-slate-500">' + formatBs(bs) + '</p>';
 
         return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition-shadow hover:shadow-md sm:rounded-3xl">' +
-          '<div class="relative aspect-square shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60">' +
+          '<div class="relative aspect-square lg:aspect-[5/4] shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
           'class="h-full w-full object-contain" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
@@ -1115,7 +1115,8 @@
           '<div class="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-4">' +
           '<span class="block text-[9px] font-bold uppercase leading-none tracking-wide text-[var(--prim)] sm:text-[10px]">' + escapeHTML(p.categoria) + '</span>' +
           priceBlock +
-          '<h3 class="line-clamp-2 text-[13px] font-extrabold leading-snug text-slate-900 sm:text-sm">' + escapeHTML(p.nombre) + '</h3>' +
+          '<h3 class="line-clamp-2 text-[13px] font-extrabold leading-tight text-slate-900">' +
+            escapeHTML(p.nombre).replace(/([A-Za-z0-9])-([A-Za-z0-9])/g, '$1\u2011$2') + '</h3>' +
           specsList +
           '<div class="mt-auto">' + action + '</div>' +
           '</div></article>';
@@ -1507,7 +1508,7 @@
       const bs = p.precio * state.rate;
       const img = p.imagen || fallbackImage(p.nombre);
       const sku = p.sku && p.nombre !== p.sku
-        ? '<span class="print-card-sku">' + escapeHTML(p.sku) + '</span>'
+        ? '<span class="print-card-sku">' + escapeHTML(normalizeSku(p.sku)) + '</span>'
         : '';
       // Overlays opcionales sobre la imagen (columnas envio / garantia / agotado del Sheet).
       // Esquina superior izquierda: AGOTADO tiene prioridad sobre Envío gratuito.
